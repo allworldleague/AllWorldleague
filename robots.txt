@@ -1,0 +1,13 @@
+# Robots.txt for All World League Official Portal
+# Canonical Domain: https://www.allworldleague.org
+# Presided by World King Muhammad Nadeem Faisal
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.allworldleague.org/sitemap.xml
+Sitemap: https://www.allworldleague.org/news-sitemap.xml
+Sitemap: https://allworldleague.org/sitemap.xml
+Sitemap: https://allworldleague.org/news-sitemap.xml
+Sitemap: https://allworldleague.org/muhammad-nadeem-faisal/sitemap.xml
+Sitemap: https://allworldleague.org/muhammad-nadeem-faisal/news-sitemap.xml
