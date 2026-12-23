@@ -1,0 +1,86 @@
+{
+  "id": "/",
+  "name": "All World League — Official Portal & Game Zone",
+  "short_name": "All World League",
+  "description": "Official All World League iOS-ready Web App & Game Zone (allworldleague.org) — Global Policy Secretariat, Digital Wallet & 9 Free Skill Games playable across iPhone, iPad, Mac, Android, and Desktop.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#003B5C",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["news", "politics", "games", "entertainment", "sports"],
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Game Zone (All 9 Games)",
+      "short_name": "Game Zone",
+      "description": "Open All World League Game Zone with all 9 games",
+      "url": "/game-zone",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Snooker Pro 15-Red",
+      "short_name": "Snooker",
+      "description": "Launch 15-Red 3D Snooker Pro directly",
+      "url": "/games/snooker-pro",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Ludo Master 3D",
+      "short_name": "Ludo",
+      "description": "Launch 4-Player Ludo Royale directly",
+      "url": "/games/ludo-royale",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Chess Grandmaster",
+      "short_name": "Chess",
+      "description": "Launch FIDE Chess Grandmaster Pro",
+      "url": "/games/chess-grandmaster",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Carrom Disk Pool",
+      "short_name": "Carrom",
+      "description": "Launch Carrom Disk Pool directly",
+      "url": "/games/carrom-disk",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Digital Wallet",
+      "short_name": "Wallet",
+      "description": "Open All World League Digital Wallet & Treasury",
+      "url": "/wallet",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

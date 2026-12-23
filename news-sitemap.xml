@@ -2,19 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://allworldleague.org/dispatch/mnf-ga-2026-01</loc>
-    <news:news>
-      <news:publication>
-        <news:name>All World League</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-19T10:30:00.000Z</news:publication_date>
-      <news:title>Twenty Years of Global Affairs Observation: Looking Beyond Immediate Reactions to Enduring Geopolitical Realities</news:title>
-      <news:keywords>Muhammad Nadeem Faisal, Global Affairs Analyst, 20 Year Forecasts, Geopolitical Commentary, Political Analysis</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://allworldleague.org/dispatch/awl-pr-2026-04</loc>
+    <loc>https://www.allworldleague.org/dispatch/awl-pr-2026-04</loc>
     <news:news>
       <news:publication>
         <news:name>All World League</news:name>
@@ -26,7 +14,7 @@
     </news:news>
   </url>
   <url>
-    <loc>https://allworldleague.org/dispatch/awl-dir-2026-03</loc>
+    <loc>https://www.allworldleague.org/dispatch/awl-dir-2026-03</loc>
     <news:news>
       <news:publication>
         <news:name>All World League</news:name>
@@ -38,19 +26,7 @@
     </news:news>
   </url>
   <url>
-    <loc>https://allworldleague.org/dispatch/mnf-ga-2026-02</loc>
-    <news:news>
-      <news:publication>
-        <news:name>All World League</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-12T08:15:00.000Z</news:publication_date>
-      <news:title>The Emerging Multipolar Order and Regional Stability: Strategic Forecasts for the Coming Decade</news:title>
-      <news:keywords>Multipolar Order, Regional Stability, Muhammad Nadeem Faisal Forecast, International Relations</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://allworldleague.org/dispatch/awl-upd-2026-02</loc>
+    <loc>https://www.allworldleague.org/dispatch/awl-upd-2026-02</loc>
     <news:news>
       <news:publication>
         <news:name>All World League</news:name>
@@ -62,19 +38,7 @@
     </news:news>
   </url>
   <url>
-    <loc>https://allworldleague.org/dispatch/mnf-ga-2026-03</loc>
-    <news:news>
-      <news:publication>
-        <news:name>All World League</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-04T14:00:00.000Z</news:publication_date>
-      <news:title>Candid Political Commentary as a Public Duty: Why Unfiltered Analysis Matters in Times of Crisis</news:title>
-      <news:keywords>Muhammad Nadeem Faisal Commentary, Independent Political Analyst, Global Affairs Observer</news:keywords>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://allworldleague.org/dispatch/awl-pr-2026-01</loc>
+    <loc>https://www.allworldleague.org/dispatch/awl-pr-2026-01</loc>
     <news:news>
       <news:publication>
         <news:name>All World League</news:name>
@@ -83,6 +47,42 @@
       <news:publication_date>2026-10-24T10:00:00.000Z</news:publication_date>
       <news:title>Title: Shahteer (The Beam) — Authoritative Presidential &amp; Global Media Statement</news:title>
       <news:keywords>Shahteer, Muhammad Nadeem Faisal, All World League, Gaza Yemen, Trump Election, Pakistan Politics</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.allworldleague.org/dispatch/mnf-ga-2026-01</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Muhammad Nadeem Faisal — Official Website</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-19T10:30:00.000Z</news:publication_date>
+      <news:title>Twenty Years of Global Affairs Observation: Looking Beyond Immediate Reactions to Enduring Geopolitical Realities</news:title>
+      <news:keywords>Muhammad Nadeem Faisal, Global Affairs Analyst, 20 Year Forecasts, Geopolitical Commentary, Political Analysis, Sindh, Punjab, Balochistan, Khyber Pakhtunkhwa, Islamabad, Karachi, Lahore, Faisalabad, Quetta, Peshawar, Kashmir, Muzaffarabad, Srinagar, Delhi, Lucknow, Mumbai, Kolkata, India, Bangladesh, Iran, Afghanistan, Saudi Arabia, Yemen, Egypt, Algeria, Türkiye, Morocco, Europe, UK, Spain, France, Italy, Sweden, Poland, Russia, China, Japan, Korea, Taiwan, Brazil, Argentina, Chile, Colombia, Latin America, Mexico, Canada, USA, Washington, New York, Chicago, Toronto, World Capitals, Press Clubs, Media Centers, Newspapers, News Groups, Media Groups</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.allworldleague.org/dispatch/mnf-ga-2026-02</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Muhammad Nadeem Faisal — Official Website</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-12T08:15:00.000Z</news:publication_date>
+      <news:title>The Emerging Multipolar Order and Regional Stability: Strategic Forecasts for the Coming Decade</news:title>
+      <news:keywords>Multipolar Order, Regional Stability, Muhammad Nadeem Faisal Forecast, International Relations, Muhammad Nadeem Faisal, Sindh, Punjab, Balochistan, Khyber Pakhtunkhwa, Islamabad, Karachi, Lahore, Faisalabad, Quetta, Peshawar, Kashmir, Muzaffarabad, Srinagar, Delhi, Lucknow, Mumbai, Kolkata, India, Bangladesh, Iran, Afghanistan, Saudi Arabia, Yemen, Egypt, Algeria, Türkiye, Morocco, Europe, UK, Spain, France, Italy, Sweden, Poland, Russia, China, Japan, Korea, Taiwan, Brazil, Argentina, Chile, Colombia, Latin America, Mexico, Canada, USA, Washington, New York, Chicago, Toronto, World Capitals, Press Clubs, Media Centers, Newspapers, News Groups, Media Groups</news:keywords>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://www.allworldleague.org/dispatch/mnf-ga-2026-03</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Muhammad Nadeem Faisal — Official Website</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-04T14:00:00.000Z</news:publication_date>
+      <news:title>Candid Political Commentary as a Public Duty: Why Unfiltered Analysis Matters in Times of Crisis</news:title>
+      <news:keywords>Muhammad Nadeem Faisal Commentary, Independent Political Analyst, Global Affairs Observer, Muhammad Nadeem Faisal, Sindh, Punjab, Balochistan, Khyber Pakhtunkhwa, Islamabad, Karachi, Lahore, Faisalabad, Quetta, Peshawar, Kashmir, Muzaffarabad, Srinagar, Delhi, Lucknow, Mumbai, Kolkata, India, Bangladesh, Iran, Afghanistan, Saudi Arabia, Yemen, Egypt, Algeria, Türkiye, Morocco, Europe, UK, Spain, France, Italy, Sweden, Poland, Russia, China, Japan, Korea, Taiwan, Brazil, Argentina, Chile, Colombia, Latin America, Mexico, Canada, USA, Washington, New York, Chicago, Toronto, World Capitals, Press Clubs, Media Centers, Newspapers, News Groups, Media Groups</news:keywords>
     </news:news>
   </url>
 </urlset>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All World League — Unified Multi-Gateway Wallet &amp; First-Party Bank Proof Ledger</title>
+  <meta name="description" content="Unified Multi-Gateway Digital Wallet & Independent First-Party Payment Ledger with Printable Bank Proof Invoices supporting International Cards (Payoneer payout), Global Crypto (NOWPayments), and Local Pakistan Payments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/wallet.css" />
+</head>
+<body>
+  <div class="top-accent-bar no-print"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="wallet-header no-print">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="/" class="brand-logo" aria-label="Back to All World League">AWL</a>
+        <div>
+          <h1 class="brand-title" data-i18n="brandTitle">ALL WORLD LEAGUE — UNIFIED WALLET &amp; TREASURY</h1>
+          <p class="brand-sub" data-i18n="brandSub">Multi-Gateway Payments &amp; Independent First-Party Bank Proof Ledger</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="segmented-control" role="group" aria-label="Currency Switcher">
+          <button type="button" id="btn-curr-usd" class="seg-btn active" data-currency="USD">USD $</button>
+          <button type="button" id="btn-curr-pkr" class="seg-btn" data-currency="PKR">PKR Rs.</button>
+        </div>
+
+        <div id="auth-controls">
+          <button type="button" id="btn-signin" class="btn btn-primary" data-i18n="signIn">Sign in with Google</button>
+          <div id="user-chip" class="user-chip hidden">
+            <span id="user-name-label" class="user-name"></span>
+            <span id="admin-badge" class="badge badge-admin hidden">ADMIN</span>
+            <button type="button" id="btn-signout" class="btn-link" data-i18n="signOut">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content no-print">
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Official Presidential Appeal Banner (Unified Single Treasury) -->
+    <section class="appeal-card">
+      <div class="appeal-eyebrow">Official Presidential Appeal · Support All World League &amp; President Muhammad Nadeem Faisal</div>
+      <p class="appeal-urdu" style="direction:ltr;text-align:left;font-family:inherit;line-height:1.65;">
+        "Support All World League and its President &amp; Founder, Muhammad Nadeem Faisal, in advancing truth, justice, global peace, and humanitarian advocacy for the oppressed and underserved worldwide. Your generous contribution strengthens our global mission and secretariat operations."
+      </p>
+      <div class="appeal-meta">
+        <span>Account Title: <strong>Muhammad Nadeem Faisal</strong></span>
+        <span>✓ First-Party Payment Record &amp; Printable Bank Proof Invoice Generated Instantly</span>
+      </div>
+    </section>
+
+    <!-- Unauthenticated Welcome Gate -->
+    <section id="auth-gate" class="card auth-gate">
+      <div class="auth-gate-inner">
+        <span class="eyebrow" data-i18n="gateEyebrow">UNIFIED GLOBAL &amp; PAKISTAN DIGITAL WALLET</span>
+        <h2 class="gate-title" data-i18n="gateTitle">Deposit or Support From Anywhere — With Instant Bank Proof</h2>
+        <p class="gate-desc" data-i18n="gateDesc">
+          Sign in securely with Google to access your unified USD/PKR wallet. Every payment generates an immutable first-party invoice (AWL-2026-XXXX) BEFORE redirecting to International Cards, Global Crypto, or Local Pakistan channels.
+        </p>
+        <div class="gateway-pills">
+          <span class="pill">Visa / Mastercard</span>
+          <span class="pill">Apple Pay / Google Pay</span>
+          <span class="pill">PayPal → Payoneer</span>
+          <span class="pill">USDT TRC20 / BEP20</span>
+          <span class="pill">BTC / ETH / LTC</span>
+          <span class="pill">JazzCash &amp; EasyPaisa</span>
+          <span class="pill">SadaPay / NayaPay</span>
+          <span class="pill">Raast / UBL Bank</span>
+          <span class="pill">Bank Proof Invoice</span>
+        </div>
+        <button type="button" id="btn-signin-hero" class="btn btn-primary btn-lg" data-i18n="signInHero">
+          Continue with Google Account
+        </button>
+      </div>
+    </section>
+
+    <!-- Authenticated Wallet Workspace -->
+    <div id="wallet-app" class="hidden">
+      <!-- Mode Switcher (Visible to Admin Only) -->
+      <div id="mode-switcher" class="mode-bar hidden">
+        <button type="button" id="btn-view-user" class="mode-btn active" data-i18n="myWalletTab">My Wallet &amp; Deposit</button>
+        <button type="button" id="btn-view-admin" class="mode-btn" data-i18n="adminMasterTab">Admin Master Ledger &amp; Bank Proof</button>
+      </div>
+
+      <!-- ===================== USER WALLET VIEW ===================== -->
+      <section id="user-view" class="space-y">
+        <!-- Balance Hero Card -->
+        <div class="balance-card">
+          <div class="balance-main">
+            <div>
+              <span class="balance-label" data-i18n="availableBalance">Available Wallet Balance</span>
+              <div id="display-balance" class="balance-amount">$0.00</div>
+              <p id="display-balance-alt" class="balance-alt">≈ Rs. 0 PKR</p>
+            </div>
+            <div class="balance-actions">
+              <button type="button" id="btn-scroll-deposit" class="btn btn-accent" data-i18n="addFundsBtn">+ Add Funds / Support</button>
+              <button type="button" id="btn-open-withdraw" class="btn btn-light-outline" data-i18n="withdrawFundsBtn">Withdraw / Payout</button>
+            </div>
+          </div>
+
+          <div class="balance-stats">
+            <div class="stat-item">
+              <span class="stat-label" data-i18n="pendingPayout">Pending Withdrawal</span>
+              <strong id="stat-pending">$0.00</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label" data-i18n="totalDeposited">Total Deposited</span>
+              <strong id="stat-deposited">$0.00</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label" data-i18n="totalWithdrawn">Total Withdrawn</span>
+              <strong id="stat-withdrawn">$0.00</strong>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label" data-i18n="liveRateLabel">Exchange Rate</span>
+              <strong id="stat-rate">1 USD = 278.50 PKR</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 1 + 3-Tab Universal Deposit Interface -->
+        <div id="deposit-section" class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="depositTitle">Add Funds / Universal Deposit &amp; Support</h2>
+              <p class="card-subtitle" data-i18n="depositSubtitle">Complete Step 1 (Mandatory Sender Details) so your Official Invoice (AWL-2026-XXXX) is saved BEFORE any gateway redirect.</p>
+            </div>
+          </div>
+
+          <!-- MANDATORY PRE-PAYMENT SENDER CAPTURE -->
+          <div class="sender-capture-box">
+            <h3 class="sender-capture-title" data-i18n="step1Title">Step 1 (Mandatory): Sender Identification — Logged Before Gateway Redirect</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="sender-name" data-i18n="senderNameLabel">Sender Full Name *</label>
+                <input id="sender-name" type="text" maxlength="120" placeholder="e.g. Ahmed Ali Khan" required />
+              </div>
+              <div class="form-group">
+                <label for="sender-contact" data-i18n="senderContactLabel">Sender Email or Phone / WhatsApp *</label>
+                <input id="sender-contact" type="text" maxlength="140" placeholder="name@email.com or +92 300 0000000" required />
+              </div>
+              <div class="form-group">
+                <label for="sender-country" data-i18n="senderCountryLabel">Country *</label>
+                <select id="sender-country" required>
+                  <option value="Pakistan">Pakistan</option>
+                  <option value="United Arab Emirates">United Arab Emirates</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="United States">United States</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Qatar">Qatar</option>
+                  <option value="Kuwait">Kuwait</option>
+                  <option value="Oman">Oman</option>
+                  <option value="Bahrain">Bahrain</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Germany">Germany</option>
+                  <option value="Turkey">Turkey</option>
+                  <option value="Malaysia">Malaysia</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sender-purpose" data-i18n="senderPurposeLabel">Purpose / Remittance Note *</label>
+                <input id="sender-purpose" type="text" maxlength="500" value="Presidential Support &amp; All World League Wallet Deposit" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="international" role="tab">
+              <span class="tab-icon">💳</span>
+              <span data-i18n="tabInternational">International Cards &amp; Wallets</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="crypto" role="tab">
+              <span class="tab-icon">₿</span>
+              <span data-i18n="tabCrypto">Global Crypto</span>
+            </button>
+            <button type="button" class="tab-btn" data-tab="local" role="tab">
+              <span class="tab-icon">🇵🇰</span>
+              <span data-i18n="tabLocal">Local Pakistan (PKR)</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: International Cards & Wallets -->
+          <div id="panel-international" class="tab-panel active">
+            <div class="method-banner">
+              <strong>Visa · Mastercard · Apple Pay · Google Pay · PayPal (Payout → Payoneer)</strong>
+              <p>Immediately logs an immutable Official Invoice (AWL-2026-XXXX) as "Initiated" in Firestore BEFORE opening Lemon Squeezy / Paddle Checkout.</p>
+            </div>
+
+            <form id="form-intl-deposit" class="form-grid">
+              <div class="form-group">
+                <label for="intl-amount" data-i18n="depositAmountUsd">Deposit Amount (USD $)</label>
+                <input id="intl-amount" type="number" min="5" max="10000" step="1" value="25" required />
+              </div>
+
+              <div class="form-group">
+                <label for="intl-provider" data-i18n="checkoutGateway">Checkout Gateway</label>
+                <select id="intl-provider">
+                  <option value="lemon_squeezy">Lemon Squeezy (Cards, Apple Pay, Google Pay, PayPal → Payoneer)</option>
+                  <option value="paddle">Paddle Checkout (Global Cards &amp; PayPal → Payoneer)</option>
+                </select>
+              </div>
+
+              <div class="quick-amounts full-span">
+                <button type="button" class="chip-amount" data-target="intl-amount" data-val="10">$10</button>
+                <button type="button" class="chip-amount" data-target="intl-amount" data-val="25">$25</button>
+                <button type="button" class="chip-amount" data-target="intl-amount" data-val="50">$50</button>
+                <button type="button" class="chip-amount" data-target="intl-amount" data-val="100">$100</button>
+                <button type="button" class="chip-amount" data-target="intl-amount" data-val="250">$250</button>
+              </div>
+
+              <div class="full-span">
+                <button type="submit" id="btn-intl-proceed" class="btn btn-primary btn-block" data-i18n="launchIntlCheckout">
+                  Generate Official Invoice &amp; Proceed to Pay
+                </button>
+                <p class="helper-text" id="intl-uid-note"></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 2: Global Crypto -->
+          <div id="panel-crypto" class="tab-panel">
+            <div class="method-banner">
+              <strong>USDT (TRC20 / BEP20) · Bitcoin (BTC) · Ethereum (ETH) · Litecoin (LTC)</strong>
+              <p>Logs your Official Invoice (AWL-2026-XXXX) first, then generates a live NOWPayments QR invoice.</p>
+            </div>
+
+            <form id="form-crypto-deposit" class="form-grid">
+              <div class="form-group">
+                <label for="crypto-amount" data-i18n="depositAmountUsd">Deposit Amount (USD $)</label>
+                <input id="crypto-amount" type="number" min="10" max="50000" step="1" value="50" required />
+              </div>
+
+              <div class="form-group">
+                <label for="crypto-coin" data-i18n="selectCoin">Cryptocurrency &amp; Network</label>
+                <select id="crypto-coin">
+                  <option value="usdttrc20">USDT (TRC20 — Tron, Low Fee)</option>
+                  <option value="usdtbep20">USDT (BEP20 — BNB Smart Chain)</option>
+                  <option value="btc">Bitcoin (BTC)</option>
+                  <option value="eth">Ethereum (ETH)</option>
+                  <option value="ltc">Litecoin (LTC)</option>
+                </select>
+              </div>
+
+              <div class="full-span">
+                <button type="submit" id="btn-generate-crypto" class="btn btn-primary btn-block" data-i18n="generateCryptoBtn">
+                  Log Official Invoice &amp; Generate Crypto QR Code
+                </button>
+              </div>
+            </form>
+
+            <div id="crypto-invoice-box" class="invoice-box hidden">
+              <div class="invoice-grid">
+                <div class="qr-wrapper">
+                  <img id="crypto-qr-img" alt="Crypto Deposit QR Code" />
+                </div>
+                <div class="invoice-details">
+                  <span class="badge badge-info" id="crypto-invoice-status">Awaiting Blockchain Payment</span>
+                  <h3 id="crypto-invoice-amount"></h3>
+                  <label>Deposit Address</label>
+                  <div class="copy-row">
+                    <code id="crypto-address-code"></code>
+                    <button type="button" id="btn-copy-crypto" class="btn btn-outline btn-sm">Copy</button>
+                  </div>
+                  <p class="helper-text" id="crypto-invoice-meta"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Local Pakistan Payments -->
+          <div id="panel-local" class="tab-panel">
+            <div class="method-banner">
+              <strong>JazzCash · EasyPaisa · SadaPay · NayaPay · UPaisa · Raast / UBL Bank</strong>
+              <p>Logs your Official Invoice (AWL-2026-XXXX) BEFORE redirecting to Safepay/PayFast or before sending a direct transfer.</p>
+            </div>
+
+            <div class="local-gateway-bar">
+              <div>
+                <strong>Automated Pakistan Gateway (Safepay / PayFast)</strong>
+                <p class="helper-text">Logs Official Invoice first, then opens Pakistani Debit/Credit Card or Wallet checkout.</p>
+              </div>
+              <button type="button" id="btn-safepay-checkout" class="btn btn-outline">Log Invoice &amp; Open Safepay</button>
+            </div>
+
+            <div id="local-accounts-grid" class="accounts-grid"></div>
+
+            <form id="form-local-deposit" class="form-grid" style="margin-top: 1.25rem;">
+              <div class="form-group">
+                <label for="local-method" data-i18n="paymentChannelLabel">Payment Channel</label>
+                <select id="local-method" required>
+                  <option value="jazzcash">JazzCash</option>
+                  <option value="easypaisa">EasyPaisa</option>
+                  <option value="sadapay">SadaPay</option>
+                  <option value="nayapay">NayaPay</option>
+                  <option value="upaisa">UPaisa</option>
+                  <option value="raast_ubl">Raast / UBL Bank Transfer</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="local-amount-pkr" data-i18n="amountSentPkr">Amount (PKR Rs.)</label>
+                <input id="local-amount-pkr" type="number" min="100" max="10000000" step="10" value="5000" required />
+                <span id="local-usd-preview" class="helper-text">≈ $17.95 USD</span>
+              </div>
+
+              <div class="form-group">
+                <label for="local-tid" data-i18n="tidLabel">Transaction ID (TID — if already sent)</label>
+                <input id="local-tid" type="text" maxlength="100" placeholder="e.g. TID-9843210045" />
+              </div>
+
+              <div class="form-group">
+                <label for="local-proof-file" data-i18n="screenshotLabel">Payment Screenshot (Optional, max 5MB)</label>
+                <input id="local-proof-file" type="file" accept="image/jpeg,image/png,image/webp" />
+              </div>
+
+              <div class="form-group">
+                <button type="button" id="btn-local-initiate-only" class="btn btn-outline btn-block">
+                  1. Register Official Invoice First (Before Sending)
+                </button>
+              </div>
+
+              <div class="form-group">
+                <button type="submit" id="btn-submit-local" class="btn btn-primary btn-block" data-i18n="submitProofBtn">
+                  2. Submit Completed Transfer &amp; TID Now
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- STEP 2: POST-PAYMENT CONFIRMATION & REFERENCE CAPTURE -->
+        <div id="post-payment-section" class="card card-accent">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Step 2: Post-Payment Confirmation &amp; Reference / TID Capture</h2>
+              <p class="card-subtitle">Returned from a payment gateway or completed a transfer? Log your TID/Reference here to immediately mark status "Submitted by Sender" — independent of bank delays.</p>
+            </div>
+          </div>
+
+          <div id="return-url-banner" class="return-banner hidden"></div>
+          <div id="open-invoices-chips" class="quick-amounts" style="margin-bottom: 0.9rem;"></div>
+
+          <form id="form-confirm-payment" class="form-grid">
+            <div class="form-group">
+              <label for="confirm-invoice-id">Official Invoice ID *</label>
+              <input id="confirm-invoice-id" type="text" maxlength="32" placeholder="AWL-2026-XXXX" required />
+            </div>
+            <div class="form-group">
+              <label for="confirm-reference">Transaction Reference / TID / TX Hash *</label>
+              <input id="confirm-reference" type="text" maxlength="140" placeholder="TID-998877 / LS-4421 / 0x..." required />
+            </div>
+            <div class="form-group full-span">
+              <label for="confirm-proof-file">Receipt Screenshot (Optional, JPG/PNG/WebP max 5MB)</label>
+              <input id="confirm-proof-file" type="file" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <div class="full-span">
+              <button type="submit" id="btn-confirm-payment" class="btn btn-accent">
+                Confirm Payment Sent (Update Status to "Submitted by Sender")
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Withdrawal / Payout Request Card -->
+        <div id="withdraw-section" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="withdrawTitle">Request Withdrawal / Payout</h2>
+              <p class="card-subtitle" data-i18n="withdrawSub">Withdraw available funds to Payoneer, UBL Bank (IBAN), JazzCash, EasyPaisa, SadaPay, NayaPay, or Crypto USDT.</p>
+            </div>
+            <button type="button" id="btn-close-withdraw" class="btn btn-outline btn-sm">✕</button>
+          </div>
+
+          <form id="form-withdrawal" class="form-grid">
+            <div class="form-group">
+              <label for="wd-amount-usd" data-i18n="withdrawAmountUsd">Withdrawal Amount (USD $)</label>
+              <input id="wd-amount-usd" type="number" min="5" step="0.01" placeholder="25.00" required />
+              <span id="wd-pkr-preview" class="helper-text">≈ Rs. 0 PKR</span>
+            </div>
+
+            <div class="form-group">
+              <label for="wd-method" data-i18n="payoutMethodLabel">Payout Method</label>
+              <select id="wd-method" required>
+                <option value="payoneer">Payoneer (Global USD)</option>
+                <option value="ubl_bank">UBL Bank (Pakistan IBAN)</option>
+                <option value="jazzcash">JazzCash</option>
+                <option value="easypaisa">EasyPaisa</option>
+                <option value="sadapay">SadaPay</option>
+                <option value="nayapay">NayaPay</option>
+                <option value="crypto_usdt">Crypto Wallet (USDT TRC20 / BEP20)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="wd-title" data-i18n="accountTitleLabel">Account Holder Name / Title</label>
+              <input id="wd-title" type="text" maxlength="120" placeholder="Muhammad Nadeem Faisal" required />
+            </div>
+
+            <div class="form-group">
+              <label for="wd-identifier" data-i18n="accountIdLabel">IBAN / Payoneer Email / Mobile # / USDT Address</label>
+              <input id="wd-identifier" type="text" maxlength="160" placeholder="PK00UNIL... or email@domain.com" required />
+            </div>
+
+            <div class="full-span">
+              <button type="submit" id="btn-submit-wd" class="btn btn-primary btn-block" data-i18n="submitWithdrawBtn">
+                Submit Withdrawal Request
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- User First-Party Official Invoices & Bank Proof Receipts -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">My Official Invoices &amp; Bank Proof Receipts</h2>
+              <p class="card-subtitle">Live first-party record of every payment you initiated, submitted, or verified.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Invoice ID</th>
+                  <th>Date</th>
+                  <th>Method</th>
+                  <th>Ref / TID</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="user-invoices-body">
+                <tr><td colspan="7" class="empty-cell">Loading invoices...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Verified Wallet Balance Ledger -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="ledgerTitle">Verified Wallet Balance Ledger</h2>
+              <p class="card-subtitle" data-i18n="ledgerSub">Settled deposits and withdrawals synced in real time.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colDate">Date</th>
+                  <th data-i18n="colMethod">Method</th>
+                  <th data-i18n="colRef">Reference / TID</th>
+                  <th data-i18n="colAmount">Amount</th>
+                  <th data-i18n="colStatus">Status</th>
+                </tr>
+              </thead>
+              <tbody id="user-ledger-body">
+                <tr><td colspan="5" class="empty-cell">Loading transactions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ADMIN MASTER CONTROL VIEW ===================== -->
+      <section id="admin-view" class="space-y hidden">
+        <!-- Platform Revenue Breakdown -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Total Verified Revenue</span>
+            <strong id="adm-rev-total" class="metric-value">$0.00</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">International (Cards / Payoneer)</span>
+            <strong id="adm-rev-intl" class="metric-value">$0.00</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Global Crypto (NOWPayments)</span>
+            <strong id="adm-rev-crypto" class="metric-value">$0.00</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Local Pakistan (PKR Deposits)</span>
+            <strong id="adm-rev-local" class="metric-value">$0.00</strong>
+          </div>
+        </div>
+
+        <!-- ADMIN MASTER FIRST-PARTY PAYMENT LEDGER -->
+        <div class="card card-accent">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Master First-Party Payment Ledger (All Statuses)</h2>
+              <p class="card-subtitle">Complete unfiltered list of EVERY payment (Initiated, Submitted by Sender, Verified, Rejected) with full sender info &amp; 1-click Printable Bank Proof Invoice.</p>
+            </div>
+            <input id="admin-ledger-search" type="text" placeholder="Search name, invoice, country, TID..." class="search-input" />
+          </div>
+
+          <div id="admin-ledger-filters" class="quick-amounts" style="margin-bottom: 1rem;">
+            <button type="button" class="chip-amount active" data-log-filter="ALL">ALL</button>
+            <button type="button" class="chip-amount" data-log-filter="Initiated">Initiated</button>
+            <button type="button" class="chip-amount" data-log-filter="Submitted by Sender">Submitted by Sender</button>
+            <button type="button" class="chip-amount" data-log-filter="Verified">Verified</button>
+            <button type="button" class="chip-amount" data-log-filter="Rejected">Rejected</button>
+          </div>
+
+          <div id="admin-master-logs" class="queue-list">
+            <p class="empty-cell">Loading master payment ledger...</p>
+          </div>
+        </div>
+
+        <!-- Withdrawal / Payout Manager -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Withdrawal &amp; Payout Manager</h2>
+              <p class="card-subtitle">Pay out to Payoneer, UBL Bank (IBAN), JazzCash, EasyPaisa, SadaPay, or Crypto. Rejecting automatically refunds reserved funds.</p>
+            </div>
+          </div>
+          <div id="admin-withdrawals-list" class="queue-list">
+            <p class="empty-cell">No withdrawal requests yet.</p>
+          </div>
+        </div>
+
+        <!-- Gateway & Local Account Settings -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Gateway URLs &amp; Local Pakistan Receiving Accounts</h2>
+              <p class="card-subtitle">Public display settings stored in Firestore (/wallet_config/default). Private API secrets stay strictly in Cloud Functions Secrets.</p>
+            </div>
+          </div>
+          <form id="form-admin-config" class="form-grid">
+            <div class="form-group">
+              <label for="cfg-rate">USD to PKR Exchange Rate</label>
+              <input id="cfg-rate" type="number" step="0.1" min="50" max="5000" value="278.5" required />
+            </div>
+            <div class="form-group">
+              <label for="cfg-ls-url">Lemon Squeezy / Paddle Public Checkout URL</label>
+              <input id="cfg-ls-url" type="url" placeholder="https://yourstore.lemonsqueezy.com/buy/..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-safepay-url">Safepay / PayFast Public Checkout URL</label>
+              <input id="cfg-safepay-url" type="url" placeholder="https://getsafepay.com/..." />
+            </div>
+            <div class="form-group">
+              <label for="cfg-payoneer">Payoneer Receiving Email</label>
+              <input id="cfg-payoneer" type="email" placeholder="mnadeemking@icloud.com" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-ubl-title">UBL Bank Account Title</label>
+              <input id="cfg-ubl-title" type="text" placeholder="Muhammad Nadeem Faisal" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-ubl-iban">UBL Bank / Raast IBAN</label>
+              <input id="cfg-ubl-iban" type="text" placeholder="PK00UNIL0109000000000000" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-jazzcash">JazzCash Number</label>
+              <input id="cfg-jazzcash" type="text" placeholder="0333-3629484" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-easypaisa">EasyPaisa Number</label>
+              <input id="cfg-easypaisa" type="text" placeholder="0333-3629484" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-sadapay">SadaPay Number</label>
+              <input id="cfg-sadapay" type="text" placeholder="0333-3629484" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-nayapay">NayaPay Number</label>
+              <input id="cfg-nayapay" type="text" placeholder="0333-3629484" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-upaisa">UPaisa Number</label>
+              <input id="cfg-upaisa" type="text" placeholder="0333-3629484" />
+            </div>
+            <div class="form-group">
+              <label for="cfg-usdt">Fallback USDT TRC20 Address</label>
+              <input id="cfg-usdt" type="text" placeholder="T..." />
+            </div>
+            <div class="full-span">
+              <button type="submit" class="btn btn-primary">Save Public Wallet Configuration</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- OFFICIAL PRINTABLE BANK PROOF INVOICE MODAL -->
+  <div id="bank-proof-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card bank-proof-sheet">
+      <div class="modal-head no-print">
+        <strong id="bp-modal-title">Official Bank Proof Invoice</strong>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" id="btn-print-bank-proof" class="btn btn-primary btn-sm">Print / Save PDF</button>
+          <button type="button" id="btn-close-bank-proof" class="btn btn-outline btn-sm">✕</button>
+        </div>
+      </div>
+
+      <div id="bank-proof-content" class="bp-document">
+        <div class="bp-header">
+          <div>
+            <div class="bp-eyebrow">OFFICE OF THE PRESIDENT &amp; CENTRAL GLOBAL SECRETARIAT</div>
+            <h2 class="bp-org">ALL WORLD LEAGUE</h2>
+            <div class="bp-sub">allworldleague.org · Mehrabpur, District Naushahro Feroze, Sindh, Pakistan</div>
+            <div class="bp-sub">Tel: +92 333 3629484 · Email: mnadeemking@icloud.com</div>
+          </div>
+          <div class="bp-stamp-col">
+            <span class="bp-stamp">BANK PROOF INVOICE</span>
+            <div id="bp-invoice-id" class="bp-inv-code"></div>
+            <div id="bp-status" class="bp-sub"></div>
+          </div>
+        </div>
+
+        <p class="bp-declaration">
+          <strong>FIRST-PARTY ELECTRONIC PAYMENT RECORD:</strong> This official certificate confirms that the sender below registered and initiated this remittance directly on <code>allworldleague.org</code> prior to bank/gateway settlement. Valid as independent first-party compliance proof for banks and financial institutions.
+        </p>
+
+        <table class="bp-table">
+          <tbody>
+            <tr><th>Official Invoice ID</th><td id="bp-f-invoice"></td></tr>
+            <tr><th>Sender Full Name</th><td id="bp-f-name"></td></tr>
+            <tr><th>Sender Email / Phone</th><td id="bp-f-contact"></td></tr>
+            <tr><th>Sender Country</th><td id="bp-f-country"></td></tr>
+            <tr><th>Purpose / Note</th><td id="bp-f-purpose"></td></tr>
+            <tr><th>Beneficiary Account</th><td id="bp-f-beneficiary"></td></tr>
+            <tr><th>Payment Method</th><td id="bp-f-method"></td></tr>
+            <tr><th>Amount (USD &amp; PKR)</th><td id="bp-f-amount"></td></tr>
+            <tr><th>Transaction Ref / TID</th><td id="bp-f-ref"></td></tr>
+            <tr><th>Initiated Date / Time</th><td id="bp-f-created"></td></tr>
+            <tr><th>Sender Confirmed Time</th><td id="bp-f-submitted"></td></tr>
+            <tr><th>IP / Device Audit Trail</th><td id="bp-f-audit"></td></tr>
+          </tbody>
+        </table>
+
+        <div class="bp-footer">
+          <div>
+            <strong>Muhammad Nadeem Faisal</strong><br />
+            Founder &amp; President, All World League<br />
+            <span id="bp-generated-at" class="bp-sub"></span>
+          </div>
+          <div class="bp-seal">ALL WORLD LEAGUE TREASURY<br />First-Party Immutable Ledger Seal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Proof Screenshot Modal -->
+  <div id="proof-modal" class="modal hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>Payment Proof Receipt</strong>
+        <button type="button" id="btn-close-proof" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <img id="proof-modal-img" alt="Uploaded payment receipt" />
+    </div>
+  </div>
+
+  <script type="module" src="/wallet-app.js"></script>
+</body>
+</html>
