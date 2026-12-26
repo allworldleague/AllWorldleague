@@ -395,7 +395,30 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-CiZ51JWR.js"></script>
+    <script type="module">
+(function(){
+  if(window.__AWL_BOOTSTRAPPED__) return;
+  window.__AWL_BOOTSTRAPPED__ = true;
+  var candidates = [
+    '/index.js',
+    './index.js',
+    '/assets/index-CrwolJxH.js',
+    './assets/index-CrwolJxH.js'
+  ];
+  function tryNext(i){
+    if(i >= candidates.length) return;
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.crossOrigin = 'anonymous';
+    s.src = candidates[i];
+    s.onerror = function(){ tryNext(i + 1); };
+    document.body.appendChild(s);
+  }
+  tryNext(0);
+})();
+</script>
+    <link rel="stylesheet" href="/index.css" onerror="this.remove()">
+    <link rel="stylesheet" href="./index.css" onerror="this.remove()">
     <link rel="stylesheet" crossorigin href="/assets/index-CMprLzER.css">
   </head>
   <body class="bg-white text-slate-900 antialiased selection:bg-[#009EDB]/20 selection:text-[#004A7C]">
